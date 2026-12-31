@@ -1,0 +1,388 @@
+{
+  "words": [
+    {
+      "word": "Besoknya,",
+      "seg": 0,
+      "start_ms": 0,
+      "end_ms": 629
+    },
+    {
+      "word": "Mang",
+      "seg": 0,
+      "start_ms": 629,
+      "end_ms": 944
+    },
+    {
+      "word": "Dadang",
+      "seg": 0,
+      "start_ms": 944,
+      "end_ms": 1385
+    },
+    {
+      "word": "belanja",
+      "seg": 0,
+      "start_ms": 1385,
+      "end_ms": 1888
+    },
+    {
+      "word": "pakai",
+      "seg": 0,
+      "start_ms": 1888,
+      "end_ms": 2266
+    },
+    {
+      "word": "isyarat.",
+      "seg": 0,
+      "start_ms": 2266,
+      "end_ms": 2832
+    },
+    {
+      "word": "(cabai",
+      "seg": 1,
+      "start_ms": 2992,
+      "end_ms": 3565
+    },
+    {
+      "word": "seperempat,",
+      "seg": 1,
+      "start_ms": 3565,
+      "end_ms": 4547
+    },
+    {
+      "word": "jangan",
+      "seg": 1,
+      "start_ms": 4547,
+      "end_ms": 5119
+    },
+    {
+      "word": "mahal)",
+      "seg": 1,
+      "start_ms": 5119,
+      "end_ms": 5692
+    },
+    {
+      "word": "Katanya",
+      "seg": 2,
+      "start_ms": 5852,
+      "end_ms": 6473
+    },
+    {
+      "word": "cabai",
+      "seg": 2,
+      "start_ms": 6473,
+      "end_ms": 6938
+    },
+    {
+      "word": "dua",
+      "seg": 2,
+      "start_ms": 6938,
+      "end_ms": 7249
+    },
+    {
+      "word": "kilo,",
+      "seg": 2,
+      "start_ms": 7249,
+      "end_ms": 7714
+    },
+    {
+      "word": "Mang!",
+      "seg": 2,
+      "start_ms": 7714,
+      "end_ms": 8180
+    },
+    {
+      "word": "Bukan.",
+      "seg": 3,
+      "start_ms": 8340,
+      "end_ms": 9236
+    },
+    {
+      "word": "Itu",
+      "seg": 3,
+      "start_ms": 9236,
+      "end_ms": 9748
+    },
+    {
+      "word": "artinya",
+      "seg": 3,
+      "start_ms": 9748,
+      "end_ms": 10772
+    },
+    {
+      "word": "menari.",
+      "seg": 3,
+      "start_ms": 10772,
+      "end_ms": 11796
+    },
+    {
+      "word": "Saya",
+      "seg": 4,
+      "start_ms": 11956,
+      "end_ms": 12584
+    },
+    {
+      "word": "tahu.",
+      "seg": 4,
+      "start_ms": 12584,
+      "end_ms": 13338
+    },
+    {
+      "word": "Minta",
+      "seg": 4,
+      "start_ms": 13338,
+      "end_ms": 14091
+    },
+    {
+      "word": "diusir,",
+      "seg": 4,
+      "start_ms": 14091,
+      "end_ms": 15096
+    },
+    {
+      "word": "kan?",
+      "seg": 4,
+      "start_ms": 15096,
+      "end_ms": 15724
+    },
+    {
+      "word": "Saya",
+      "seg": 5,
+      "start_ms": 15884,
+      "end_ms": 16306
+    },
+    {
+      "word": "ikut",
+      "seg": 5,
+      "start_ms": 16306,
+      "end_ms": 16728
+    },
+    {
+      "word": "antre",
+      "seg": 5,
+      "start_ms": 16728,
+      "end_ms": 17234
+    },
+    {
+      "word": "pakai",
+      "seg": 5,
+      "start_ms": 17234,
+      "end_ms": 17740
+    },
+    {
+      "word": "isyarat.",
+      "seg": 5,
+      "start_ms": 17740,
+      "end_ms": 18499
+    },
+    {
+      "word": "Seperempat.",
+      "seg": 6,
+      "start_ms": 18659,
+      "end_ms": 19936
+    },
+    {
+      "word": "Jangan",
+      "seg": 6,
+      "start_ms": 19936,
+      "end_ms": 20680
+    },
+    {
+      "word": "beli,",
+      "seg": 6,
+      "start_ms": 20680,
+      "end_ms": 21318
+    },
+    {
+      "word": "lagi",
+      "seg": 6,
+      "start_ms": 21318,
+      "end_ms": 21850
+    },
+    {
+      "word": "mahal.",
+      "seg": 6,
+      "start_ms": 21850,
+      "end_ms": 22595
+    },
+    {
+      "word": "Loh,",
+      "seg": 7,
+      "start_ms": 22755,
+      "end_ms": 23182
+    },
+    {
+      "word": "Bu",
+      "seg": 7,
+      "start_ms": 23182,
+      "end_ms": 23438
+    },
+    {
+      "word": "Yati",
+      "seg": 7,
+      "start_ms": 23438,
+      "end_ms": 23864
+    },
+    {
+      "word": "bisa",
+      "seg": 7,
+      "start_ms": 23864,
+      "end_ms": 24291
+    },
+    {
+      "word": "isyarat?",
+      "seg": 7,
+      "start_ms": 24291,
+      "end_ms": 25059
+    },
+    {
+      "word": "Saya",
+      "seg": 8,
+      "start_ms": 25219,
+      "end_ms": 25633
+    },
+    {
+      "word": "belajar",
+      "seg": 8,
+      "start_ms": 25633,
+      "end_ms": 26296
+    },
+    {
+      "word": "dari",
+      "seg": 8,
+      "start_ms": 26296,
+      "end_ms": 26710
+    },
+    {
+      "word": "Mang",
+      "seg": 8,
+      "start_ms": 26710,
+      "end_ms": 27124
+    },
+    {
+      "word": "Dadang.",
+      "seg": 8,
+      "start_ms": 27124,
+      "end_ms": 27787
+    },
+    {
+      "word": "Saya",
+      "seg": 9,
+      "start_ms": 27947,
+      "end_ms": 28489
+    },
+    {
+      "word": "juga",
+      "seg": 9,
+      "start_ms": 28489,
+      "end_ms": 29031
+    },
+    {
+      "word": "bisa.",
+      "seg": 9,
+      "start_ms": 29031,
+      "end_ms": 29681
+    },
+    {
+      "word": "Artinya",
+      "seg": 9,
+      "start_ms": 29681,
+      "end_ms": 30548
+    },
+    {
+      "word": "apa,",
+      "seg": 9,
+      "start_ms": 30548,
+      "end_ms": 31090
+    },
+    {
+      "word": "Bu?",
+      "seg": 9,
+      "start_ms": 31090,
+      "end_ms": 31523
+    },
+    {
+      "word": "Artinya",
+      "seg": 10,
+      "start_ms": 31683,
+      "end_ms": 32254
+    },
+    {
+      "word": "Mang",
+      "seg": 10,
+      "start_ms": 32254,
+      "end_ms": 32611
+    },
+    {
+      "word": "Odin",
+      "seg": 10,
+      "start_ms": 32611,
+      "end_ms": 32968
+    },
+    {
+      "word": "antre",
+      "seg": 10,
+      "start_ms": 32968,
+      "end_ms": 33397
+    },
+    {
+      "word": "paling",
+      "seg": 10,
+      "start_ms": 33397,
+      "end_ms": 33897
+    },
+    {
+      "word": "belakang.",
+      "seg": 10,
+      "start_ms": 33897,
+      "end_ms": 34611
+    },
+    {
+      "word": "Antre.",
+      "seg": 11,
+      "start_ms": 34771,
+      "end_ms": 35533
+    },
+    {
+      "word": "Diusirnya",
+      "seg": 11,
+      "start_ms": 35533,
+      "end_ms": 36622
+    },
+    {
+      "word": "satu-satu.",
+      "seg": 11,
+      "start_ms": 36622,
+      "end_ms": 37819
+    },
+    {
+      "word": "Besok",
+      "seg": 12,
+      "start_ms": 37979,
+      "end_ms": 38369
+    },
+    {
+      "word": "saya",
+      "seg": 12,
+      "start_ms": 38369,
+      "end_ms": 38693
+    },
+    {
+      "word": "belanja",
+      "seg": 12,
+      "start_ms": 38693,
+      "end_ms": 39213
+    },
+    {
+      "word": "pakai",
+      "seg": 12,
+      "start_ms": 39213,
+      "end_ms": 39603
+    },
+    {
+      "word": "tulisan.",
+      "seg": 12,
+      "start_ms": 39603,
+      "end_ms": 40187
+    }
+  ]
+}
