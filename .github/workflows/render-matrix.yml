@@ -16,17 +16,24 @@ on:
 
 jobs:
   plan:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render]') || contains(github.event.head_commit.message, '[render:')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
+      project: ${{ steps.set-matrix.outputs.project }}
     steps:
       - id: set-matrix
+        env:
+          HEAD_MSG: ${{ github.event.head_commit.message }}
+          INPUT_PROJECT: ${{ inputs.project }}
         run: |
           CHUNKS=${{ inputs.chunks || '6' }}
           JSON=$(python3 -c "import json; n=int('$CHUNKS'); assert 1 <= n <= 20; print(json.dumps([f'{i}/{n}' for i in range(1, n+1)]))")
           echo "matrix=$JSON" >> "$GITHUB_OUTPUT"
+          PROJECT=$(python3 -c "import os,re; m=re.search(r'\[render:([a-z0-9-]+)\]', os.environ.get('HEAD_MSG','')); print(os.environ.get('INPUT_PROJECT') or (m.group(1) if m else 'contoh-mang-dadang'))")
+          echo "project=$PROJECT" >> "$GITHUB_OUTPUT"
+          echo "Render project: $PROJECT"
 
   render-chunk:
     needs: plan
@@ -57,13 +64,13 @@ jobs:
       - name: Render chunk ${{ matrix.chunk }}
         run: |
           node scripts/03_render_and_qa.mjs \
-            --project "${{ inputs.project || 'contoh-mang-dadang' }}" \
+            --project "${{ needs.plan.outputs.project }}" \
             --mode render \
             --chunk "${{ matrix.chunk }}"
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ strategy.job-index }}
-          path: projects/${{ inputs.project || 'contoh-mang-dadang' }}/out/chunk_*.mp4
+          path: projects/${{ needs.plan.outputs.project }}/out/chunk_*.mp4
           retention-days: 3
           if-no-files-found: error
 
