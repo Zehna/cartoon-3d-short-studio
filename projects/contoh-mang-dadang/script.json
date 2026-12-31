@@ -1,0 +1,20 @@
+{
+  "title": "Tukang Sayur Jujur — Demo 3 Shot",
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "narrator",
+      "text": "Tukang sayur ini nyuruh pembelinya belanja di pasar."
+    },
+    {
+      "id": "l2",
+      "speaker": "mang_dadang",
+      "text": "Jangan di saya Bu, cabai lagi mahal dua puluh ribu."
+    },
+    {
+      "id": "l3",
+      "speaker": "bu_yati",
+      "text": "Loh, kok pedagang malah ngusir pembeli?"
+    }
+  ]
+}

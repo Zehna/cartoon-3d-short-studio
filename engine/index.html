@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cartoon 3D Short Studio v4 Cinema — 2.5D Diorama Engine (integrated)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "Inter", "Segoe UI", sans-serif; }
+    #stage { position: relative; width: 1080px; height: 1920px; }
+    canvas#webgl { width: 1080px; height: 1920px; display: block; }
+    .dof-band {
+      position: absolute; left: 0; right: 0; pointer-events: none;
+    }
+    #dof-top {
+      top: 0; height: 20%;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 45%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 45%, rgba(0,0,0,0) 100%);
+    }
+    #dof-bottom {
+      bottom: 0; height: 17%;
+      mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,0) 100%);
+    }
+    #caption {
+      position: absolute;
+      left: 8%; right: 8%; bottom: 23%;
+      text-align: center;
+      font-size: 62px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.15;
+      -webkit-text-stroke: 12px #141414;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 14px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
+    #safezone {
+      position: absolute; inset: 0; display: none; pointer-events: none;
+      border-top: 268px solid rgba(255, 59, 48, 0.16);
+      border-bottom: 345px solid rgba(255, 59, 48, 0.16);
+      border-right: 194px solid rgba(255, 59, 48, 0.12);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="webgl"></canvas>
+    <div id="dof-top" class="dof-band"></div>
+    <div id="dof-bottom" class="dof-band"></div>
+    <div id="caption"></div>
+    <div id="safezone"></div>
+  </div>
+  <script type="module">
+    import * as THREE from "three";
+    import { buildGangPerumahan } from "./world/sets/gang_perumahan.js";
+    import { buildPasarTradisional } from "./world/sets/pasar_tradisional.js";
+    import { LightingController } from "./world/LightingPresets.js";
+    import { AssetLoaderGLB } from "./world/AssetLoaderGLB.js";
+    import { BillboardActor } from "./characters/BillboardActor.js";
+    import { ArticulatedActor2D } from "./characters/ArticulatedActor2D.js";
+    import { CameraRig } from "./camera/CameraRig.js";
+    import { CaptionLayer } from "./overlays/CaptionLayer.js";
+    import { WipeOccluder } from "./fx/WipeOccluder.js";
+    import { ParticleDustSystem } from "./fx/ParticleDust.js";
+    import { TiltShiftDoF } from "./fx/TiltShiftDoF.js";
+
+    let renderer, scene, camera, camRig, lighting, glbLoader, wipeFx, dustFx, dofFx, captionLayer, canvasEl;
+    let projectPlan = null, projectWords = [], projectLipsync = {};
+    const actors = new Map();
+    const sets = {};
+
+    function lookupViseme(speakerId, timeMs) {
+      const cues = projectLipsync[speakerId];
+      if (!cues) return "X";
+      const hit = cues.find((c) => timeMs >= c.start_ms && timeMs <= c.end_ms);
+      return hit ? hit.value : "X";
+    }
+
+    window.__initProject = async ({ plan, words, lipsync, showSafeZone = false }) => {
+      projectPlan = plan;
+      projectWords = words?.words || [];
+      projectLipsync = lipsync?.tracks || {};
+
+      canvasEl = document.getElementById("webgl");
+      renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: false, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); // SwiftShader CPU guardrail
+      renderer.setSize(plan.meta.width, plan.meta.height, false);
+      renderer.shadowMap.enabled = false; // v1-proven SwiftShader CPU guardrail; lighting presets still grade the scene
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(42, plan.meta.width / plan.meta.height, 0.1, 100);
+      scene.add(camera); // Required so camera-attached WipeOccluder renders
+
+      camRig = new CameraRig(camera);
+      lighting = new LightingController(scene);
+      glbLoader = new AssetLoaderGLB();
+      // Multi-set (v4): shot.set picks the visible location; default gang.
+      sets.gang_perumahan = buildGangPerumahan(scene).root;
+      sets.pasar_tradisional = buildPasarTradisional(scene).root;
+      // Optional GLB props declared in plan.meta.glb_props (local files under
+      // assets/models/ preferred; skipped with a warning if missing).
+      for (const prop of plan.meta.glb_props || []) {
+        try {
+          const mesh = await glbLoader.loadModel(prop.url, prop);
+          scene.add(mesh);
+        } catch (err) {
+          console.warn("GLB prop skipped:", prop.url, err);
+        }
+      }
+      wipeFx = new WipeOccluder(camera);
+      dustFx = new ParticleDustSystem(scene, 48);
+      dofFx = new TiltShiftDoF(document.getElementById("dof-top"), document.getElementById("dof-bottom"));
+      captionLayer = new CaptionLayer(document.getElementById("caption"));
+      document.getElementById("safezone").style.display = showSafeZone ? "block" : "none";
+
+      const ids = new Set();
+      for (const shot of plan.shots) {
+        for (const a of shot.actors || []) ids.add(a.id);
+      }
+      // Actor style (v4): plan.meta.actor_style = "articulated" enables the
+      // jointed walk-cycle/head-action rig; default stays the v3 billboard
+      // rig proven in Episode 2, so old plans render unchanged.
+      const articulated = plan.meta.actor_style === "articulated";
+      for (const id of ids) {
+        const actor = articulated ? new ArticulatedActor2D(id) : new BillboardActor(id);
+        actor.isArticulated = articulated;
+        actors.set(id, actor);
+        scene.add(actor.mesh);
+      }
+      window.__renderAt(0);
+    };
+
+    window.__renderAt = (timeSec) => {
+      if (!projectPlan) return;
+      const timeMs = Math.round(timeSec * 1000);
+      const shot =
+        projectPlan.shots.find((s) => timeMs >= s.start_ms && timeMs < s.end_ms) ||
+        projectPlan.shots[projectPlan.shots.length - 1];
+
+      const activeSet = shot.set || "gang_perumahan";
+      for (const [name, grp] of Object.entries(sets)) grp.visible = name === activeSet;
+
+      lighting.apply(shot.lighting || "midday_blue", timeSec, canvasEl);
+      camRig.applyShot(shot, timeMs);
+      wipeFx.update(projectPlan.shots, timeMs);
+      dustFx.update(shot.particles || [], timeMs);
+      dofFx.apply(shot.dof || projectPlan.meta.dof || { enabled: true, strength: 6 });
+
+      const activeIds = new Set((shot.actors || []).map((a) => a.id));
+      for (const [id, actor] of actors.entries()) {
+        actor.mesh.visible = activeIds.has(id);
+      }
+      for (const aState of shot.actors || []) {
+        const actor = actors.get(aState.id);
+        const viseme = aState.speaking ? lookupViseme(aState.id, timeMs) : "X";
+        if (actor.isArticulated) actor.update({ ...aState, viseme }, shot, camera, timeSec, timeMs);
+        else actor.update({ ...aState, viseme }, camera, timeSec);
+      }
+
+      captionLayer.update(projectWords, timeMs);
+      renderer.render(scene, camera);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "tracks": {
+    "mang_dadang": [
+      {
+        "start_ms": 4200,
+        "end_ms": 4700,
+        "value": "D"
+      },
+      {
+        "start_ms": 4700,
+        "end_ms": 5300,
+        "value": "B"
+      },
+      {
+        "start_ms": 5300,
+        "end_ms": 6000,
+        "value": "C"
+      },
+      {
+        "start_ms": 6000,
+        "end_ms": 6800,
+        "value": "D"
+      },
+      {
+        "start_ms": 6800,
+        "end_ms": 7900,
+        "value": "C"
+      }
+    ],
+    "bu_yati": [
+      {
+        "start_ms": 8400,
+        "end_ms": 9200,
+        "value": "D"
+      },
+      {
+        "start_ms": 9200,
+        "end_ms": 10300,
+        "value": "C"
+      },
+      {
+        "start_ms": 10300,
+        "end_ms": 11500,
+        "value": "D"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "cartoon-3d-short-studio-v4-cinema",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic 2D-in-3D Three.js cartoon short pipeline v4 Cinema integrated (articulated actors, gang+pasar sets, 6 characters, SFX/BGM, optional GLB props) on proven v3 CPU guardrails + staged proof/draft/final workflow",
+  "scripts": {
+    "qa": "node scripts/03_render_and_qa.mjs --project contoh-mang-dadang --mode qa",
+    "render:local": "node scripts/03_render_and_qa.mjs --project contoh-mang-dadang --mode render --chunk 1/1",
+    "proof": "node scripts/03_render_and_qa.mjs --project contoh-mang-dadang --mode proof",
+    "draft": "node scripts/03_render_and_qa.mjs --project contoh-mang-dadang --mode draft",
+    "qa-check": "python3 scripts/05_qa_check.py --project contoh-mang-dadang",
+    "sfx": "python3 scripts/00_generate_and_fetch_sfx.py",
+    "proof:uji": "node scripts/03_render_and_qa.mjs --project uji-v4-cinema --mode proof"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1",
+    "three": "^0.170.0"
+  }
+}

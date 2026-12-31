@@ -1,0 +1,5 @@
+# Brief Episode Contoh — Tukang Sayur Jujur (Mang Dadang)
+- **Format**: 9:16 (1080×1920 @ 30fps)
+- **Target Durasi Demo**: 12 detik (3 shot contoh siap test lokal / matrix)
+- **Karakter**: `mang_dadang` (topi petani, baju garis biru), `bu_yati` (hijab ungu, gamis cokelat)
+- **Lokasi**: `gang_perumahan` (pagi cerah golden hour)

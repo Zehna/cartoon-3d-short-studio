@@ -1,0 +1,11 @@
+node_modules/
+.playwright-browsers/
+.venv/
+__pycache__/
+projects/*/out/
+projects/*/qa/
+*.mp4
+*.wav
+*.mp3
+.env
+.env.*

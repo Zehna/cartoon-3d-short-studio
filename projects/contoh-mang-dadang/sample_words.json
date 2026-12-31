@@ -1,0 +1,64 @@
+{
+  "words": [
+    {
+      "word": "Tukang",
+      "start_ms": 200,
+      "end_ms": 700
+    },
+    {
+      "word": "sayur",
+      "start_ms": 700,
+      "end_ms": 1300
+    },
+    {
+      "word": "ini",
+      "start_ms": 1300,
+      "end_ms": 1800
+    },
+    {
+      "word": "nyuruh",
+      "start_ms": 1800,
+      "end_ms": 2500
+    },
+    {
+      "word": "belanja",
+      "start_ms": 2500,
+      "end_ms": 3200
+    },
+    {
+      "word": "di pasar",
+      "start_ms": 3200,
+      "end_ms": 3900
+    },
+    {
+      "word": "Jangan",
+      "start_ms": 4200,
+      "end_ms": 4900
+    },
+    {
+      "word": "di saya Bu",
+      "start_ms": 4900,
+      "end_ms": 5900
+    },
+    {
+      "word": "cabai lagi",
+      "start_ms": 6000,
+      "end_ms": 6900
+    },
+    {
+      "word": "mahal!",
+      "start_ms": 6900,
+      "end_ms": 8000
+    },
+    {
+      "word": "Kok malah",
+      "start_ms": 8400,
+      "end_ms": 9600
+    },
+    {
+      "word": "ngusir pembeli?",
+      "start_ms": 9600,
+      "end_ms": 11600
+    }
+  ]
+}

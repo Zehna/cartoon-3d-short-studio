@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration_ms": 15000,
+    "dof": {
+      "enabled": true,
+      "strength": 6
+    },
+    "glb_props": []
+  },
+  "shots": [
+    {
+      "id": "shot_01_establishing",
+      "start_ms": 0,
+      "end_ms": 3500,
+      "set": "gang_perumahan",
+      "lighting": "midday_blue",
+      "camera": {
+        "preset": "establishing_wide",
+        "from": [
+          0.0,
+          1.85,
+          7.2
+        ],
+        "to": [
+          0.2,
+          1.8,
+          6.5
+        ],
+        "lookAt": [
+          0.0,
+          1.05,
+          0.0
+        ],
+        "fov": 46,
+        "ease": "easeInOut"
+      },
+      "wipe": {
+        "type": "tree_trunk",
+        "direction": "left",
+        "duration_ms": 260
+      },
+      "shakes": [],
+      "particles": [],
+      "actors": [
+        {
+          "id": "bu_yati",
+          "pos": [
+            -1.1,
+            0,
+            0.35
+          ],
+          "facing": "right",
+          "expression": "curiga",
+          "gesture": "lipat_tangan",
+          "speaking": false
+        },
+        {
+          "id": "mang_dadang",
+          "pos": [
+            1.0,
+            0,
+            0.35
+          ],
+          "facing": "left",
+          "expression": "senyum",
+          "gesture": "idle",
+          "speaking": false
+        }
+      ],
+      "sfx": [
+        {
+          "file": "assets/sfx/birds_ambient.wav",
+          "at_ms": 0,
+          "gain_db": -14
+        },
+        {
+          "file": "assets/sfx/whoosh.wav",
+          "at_ms": 3370,
+          "gain_db": -8
+        }
+      ]
+    },
+    {
+      "id": "shot_02_tomato_closeup",
+      "start_ms": 3500,
+      "end_ms": 6500,
+      "set": "gang_perumahan",
+      "lighting": "midday_blue",
+      "camera": {
+        "preset": "closeup_prop",
+        "from": [
+          0.2,
+          1.85,
+          3.9
+        ],
+        "to": [
+          0.05,
+          1.75,
+          3.5
+        ],
+        "lookAt": [
+          0.0,
+          1.15,
+          -0.1
+        ],
+        "fov": 42,
+        "ease": "easeInOut"
+      },
+      "wipe": {
+        "type": "wooden_post",
+        "direction": "right",
+        "duration_ms": 240
+      },
+      "shakes": [],
+      "particles": [],
+      "actors": [
+        {
+          "id": "mang_dadang",
+          "pos": [
+            0.62,
+            0,
+            0.55
+          ],
+          "facing": "left",
+          "expression": "senyum",
+          "gesture": "tunjuk",
+          "speaking": true
+        }
+      ],
+      "sfx": [
+        {
+          "file": "assets/sfx/pop.wav",
+          "at_ms": 3650,
+          "gain_db": -9
+        },
+        {
+          "file": "assets/sfx/whoosh.wav",
+          "at_ms": 6380,
+          "gain_db": -8
+        }
+      ]
+    },
+    {
+      "id": "shot_03_buyati_kaget_dusk",
+      "start_ms": 6500,
+      "end_ms": 10200,
+      "set": "gang_perumahan",
+      "lighting": "dusk_purple",
+      "camera": {
+        "preset": "closeup_reaction",
+        "from": [
+          -1.25,
+          1.6,
+          3.5
+        ],
+        "to": [
+          -1.25,
+          1.55,
+          3.1
+        ],
+        "lookAt": [
+          -1.25,
+          1.2,
+          0.35
+        ],
+        "fov": 38,
+        "ease": "easeInOut"
+      },
+      "wipe": {
+        "type": "crate_stack",
+        "direction": "left",
+        "duration_ms": 280
+      },
+      "shakes": [
+        {
+          "at_ms": 6700,
+          "duration_ms": 340,
+          "intensity": 0.14
+        }
+      ],
+      "particles": [
+        {
+          "at_ms": 6700,
+          "duration_ms": 800,
+          "pos": [
+            -1.25,
+            0.12,
+            0.35
+          ],
+          "count": 14,
+          "radius": 1.1,
+          "color": "#e0c29e"
+        }
+      ],
+      "actors": [
+        {
+          "id": "bu_yati",
+          "pos": [
+            -1.25,
+            0,
+            0.35
+          ],
+          "facing": "right",
+          "expression": "kaget",
+          "gesture": "angkat_tangan",
+          "comic": "!",
+          "speaking": true
+        }
+      ],
+      "sfx": [
+        {
+          "file": "assets/sfx/boing.wav",
+          "at_ms": 6700,
+          "gain_db": -7
+        },
+        {
+          "file": "assets/sfx/whoosh.wav",
+          "at_ms": 10060,
+          "gain_db": -8
+        }
+      ]
+    },
+    {
+      "id": "shot_04_tetangga_reveal",
+      "start_ms": 10200,
+      "end_ms": 15000,
+      "set": "gang_perumahan",
+      "lighting": "midday_blue",
+      "dof": {
+        "enabled": true,
+        "strength": 5
+      },
+      "camera": {
+        "preset": "group_reveal",
+        "from": [
+          -0.3,
+          1.9,
+          7.6
+        ],
+        "to": [
+          0.0,
+          1.8,
+          7.1
+        ],
+        "lookAt": [
+          -0.3,
+          1.0,
+          0.2
+        ],
+        "fov": 48,
+        "ease": "easeInOut"
+      },
+      "shakes": [
+        {
+          "at_ms": 10400,
+          "duration_ms": 260,
+          "intensity": 0.1
+        }
+      ],
+      "particles": [
+        {
+          "at_ms": 10400,
+          "duration_ms": 900,
+          "pos": [
+            -1.8,
+            0.1,
+            0.45
+          ],
+          "count": 18,
+          "radius": 1.8,
+          "color": "#e6d2b5"
+        }
+      ],
+      "actors": [
+        {
+          "id": "bu_tuti",
+          "pos": [
+            -1.75,
+            0,
+            0.45
+          ],
+          "facing": "right",
+          "expression": "ketawa",
+          "gesture": "bawa_tas",
+          "speaking": false
+        },
+        {
+          "id": "bu_rini",
+          "pos": [
+            -1.2,
+            0,
+            0.55
+          ],
+          "facing": "right",
+          "expression": "senyum",
+          "gesture": "bawa_tas",
+          "speaking": false
+        },
+        {
+          "id": "bu_siti",
+          "pos": [
+            -0.65,
+            0,
+            0.45
+          ],
+          "facing": "right",
+          "expression": "ketawa",
+          "gesture": "idle",
+          "speaking": false
+        },
+        {
+          "id": "bu_yati",
+          "pos": [
+            -0.1,
+            0,
+            0.6
+          ],
+          "facing": "right",
+          "expression": "ketawa",
+          "gesture": "tunjuk",
+          "speaking": true
+        },
+        {
+          "id": "mang_dadang",
+          "pos": [
+            1.2,
+            0,
+            0.35
+          ],
+          "facing": "left",
+          "expression": "kaget",
+          "gesture": "angkat_tangan",
+          "comic": "!",
+          "speaking": false
+        }
+      ],
+      "sfx": [
+        {
+          "file": "assets/sfx/thud.wav",
+          "at_ms": 10400,
+          "gain_db": -9
+        },
+        {
+          "file": "assets/sfx/ding.wav",
+          "at_ms": 11500,
+          "gain_db": -8
+        }
+      ]
+    }
+  ]
+}
