@@ -1,0 +1,73 @@
+name: merge-blender
+
+# Gabung ulang artifact scene-* dari run render-blender yang sudah selesai,
+# tanpa render ulang scene. Dipakai bila job merge di run asalnya gagal
+# (mis. run 53124365297: frame tersarang di dalam artifact, merge 0 frame).
+# Hasilnya artifact picture-silent (tanpa audio, mastering lokal).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: ID run render-blender asal artifact scene-*
+        default: "53124365297"
+      project:
+        description: Folder proyek
+        default: blender/projects/roy-petir-7-kali
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache engine
+        uses: actions/cache@v4
+        with:
+          path: ~/.2-5d-skill
+          key: blender-5.0.1-engine-v1
+      - name: Pasang library sistem + setup engine
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon0 ffmpeg > /dev/null
+          python3 blender/skill/scripts/short.py setup --install
+      - name: Ambil artifact scene dari run asal
+        uses: actions/download-artifact@v4
+        with:
+          pattern: scene-*
+          path: comp-download
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Susun comp per scene dan gabung jadi picture.mp4
+        run: |
+          mkdir -p comp
+          gagal=0
+          for scene in A B C D E F G H I J K L; do
+            d="comp-download/scene-$scene"
+            mkdir -p "comp/$scene"
+            if [ -d "$d" ]; then
+              # upload-artifact mempertahankan path proyek, jadi frame q####.jpg
+              # tersarang di bawah folder artifact; ambil rekursif dari kedalaman mana pun.
+              find "$d" -type f -name 'q*.jpg' -exec cp {} "comp/$scene/" \;
+            fi
+            n=$(find "comp/$scene" -type f -name 'q*.jpg' | wc -l)
+            echo "$scene: $n frame"
+            if [ "$n" -eq 0 ]; then
+              echo "::error::Scene $scene 0 frame: artifact scene-$scene dari run ${{ inputs.run_id }} kosong/tidak ada atau tidak berisi q*.jpg"
+              gagal=1
+            fi
+          done
+          if [ "$gagal" -ne 0 ]; then
+            echo "::error::Merge dibatalkan: ada scene tanpa frame. Artifact scene retensi 3 hari, periksa apakah run asal masih dalam masa retensi."
+            exit 1
+          fi
+          ~/.2-5d-skill/venv/bin/python blender/scripts/merge.py \
+            "${{ inputs.project }}" comp picture.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: picture-silent
+          path: picture.mp4
+          retention-days: 3

@@ -104,12 +104,25 @@ jobs:
       - name: Gabung jadi picture.mp4 (tanpa audio, mastering lokal)
         run: |
           mkdir -p comp
+          gagal=0
           for d in comp-download/scene-*; do
+            [ -d "$d" ] || continue
             scene="${d##*scene-}"
             mkdir -p "comp/$scene"
-            cp "$d"/*.jpg "comp/$scene/" 2>/dev/null || true
-            echo "$scene: $(ls "comp/$scene" | wc -l) frame"
+            # upload-artifact mempertahankan path proyek, jadi frame q####.jpg
+            # tersarang di bawah folder artifact; ambil rekursif dari kedalaman mana pun.
+            find "$d" -type f -name 'q*.jpg' -exec cp {} "comp/$scene/" \;
+            n=$(find "comp/$scene" -type f -name 'q*.jpg' | wc -l)
+            echo "$scene: $n frame"
+            if [ "$n" -eq 0 ]; then
+              echo "::error::Scene $scene 0 frame: tidak ada q*.jpg di dalam artifact $d"
+              gagal=1
+            fi
           done
+          if [ "$gagal" -ne 0 ]; then
+            echo "::error::Merge dibatalkan: ada scene tanpa frame, periksa struktur artifact di atas."
+            exit 1
+          fi
           ~/.2-5d-skill/venv/bin/python blender/scripts/merge.py \
             "${{ needs.plan.outputs.project }}" comp picture.mp4
       - uses: actions/upload-artifact@v4
